@@ -1,12 +1,12 @@
 # ModelWarden — Docker Install Files
 
-Ready-to-use deployment templates for running **[ModelWarden](https://modelwarden.ai)** (`0.4.0`, multi-arch `linux/amd64` + `linux/arm64`) in Docker across **Linux, Docker Compose, Unraid, TrueNAS SCALE / HexOS, Synology, Portainer, Podman, Proxmox VE, and Kubernetes**.
+Ready-to-use deployment templates for running **[ModelWarden](https://modelwarden.ai)** (`0.4.1`, multi-arch `linux/amd64` + `linux/arm64`) in Docker across **Linux, Docker Compose, Unraid, TrueNAS SCALE / HexOS, Synology, Portainer, Podman, Proxmox VE, and Kubernetes**.
 
 One container runs the ModelWarden safety proxy and its web dashboard for **Claude Code, Codex, OpenCode, Antigravity, Pi, Mistral Vibe, ZCode**, and any OpenAI-, Anthropic-, or Gemini-compatible client. This repository contains **deployment manifests only** (not the proxy source code).
 
 | Resource | Link |
 |---|---|
-| **Official Multi-Arch Images (`0.4.0` / `latest`, `linux/amd64` + `linux/arm64`)** | [Docker Hub (`modelwarden/modelwarden`)](https://hub.docker.com/r/modelwarden/modelwarden) · `ghcr.io/modelwarden/modelwarden:latest` |
+| **Official Multi-Arch Images (`0.4.1` / `latest`, `linux/amd64` + `linux/arm64`)** | [Docker Hub (`modelwarden/modelwarden`)](https://hub.docker.com/r/modelwarden/modelwarden) · `ghcr.io/modelwarden/modelwarden:latest` |
 | **Step-by-Step Docker Guide** | [modelwarden.ai/docs/docker](https://modelwarden.ai/docs/docker) ([Deutsch](https://modelwarden.ai/de/dokumentation/docker)) |
 | **Account, Free / Pro / Enterprise Licences & Native Binaries** | [modelwarden.ai](https://modelwarden.ai) (Linux `x86_64`/`ARM64`, Windows `x86_64`/`ARM64`, macOS `Universal 2`) |
 | **Community Edition (Source & 7 Host Plugins)** | [github.com/modelwarden/modelwarden-ce](https://github.com/modelwarden/modelwarden-ce) |
@@ -22,9 +22,9 @@ One container runs the ModelWarden safety proxy and its web dashboard for **Clau
 
 ---
 
-## What's New in `0.4.0`
+## What's New in `0.4.1`
 
-- **Multi-arch `linux/amd64` + `linux/arm64` images:** One `modelwarden/modelwarden:0.4.0` / `:latest` manifest supports x86-64 servers/NAS alongside 64-bit ARM servers, Raspberry Pi 64-bit, and Apple Silicon Docker Desktop (`debian:bookworm-slim`, zero OpenSSL/RSA in `mw-proxy`, `X25519MLKEM768` post-quantum TLS).
+- **Multi-arch `linux/amd64` + `linux/arm64` images:** One `modelwarden/modelwarden:0.4.1` / `:latest` manifest supports x86-64 servers/NAS alongside 64-bit ARM servers, Raspberry Pi 64-bit, and Apple Silicon Docker Desktop (`debian:bookworm-slim`, zero OpenSSL/RSA in `mw-proxy`, `X25519MLKEM768` post-quantum TLS).
 - **Multi-proxy peer failover, load balancing & one-click pairing:** Pair local and remote ModelWarden proxies with one-time `mwpair_...` pairing codes, pinned TLS fingerprints, priority failover or active-active load balancing, and optional bidirectional config/session sync (`Routing → Routing settings`).
 - **7-harness `Stop` hook turn coordination & opt-in Proof-of-Work receipts:** Fail-open `Stop` hooks across Claude Code, Codex, OpenCode, Antigravity, Pi, Mistral Vibe, and ZCode coordinate turn-end file-lease release, Completion Guard verification, and opt-in `ProofOfWorkReceipt` summaries (`completion_guard.emit_proxy_turn_receipts`).
 - **MCP tool-schema pinning & rug-pull drift guard:** Pin SHA-256 digests of stdio and remote HTTP/SSE MCP tool definitions (`mw-proxy mcp pins`), detect mid-session `tools[]` schema drift with redacted audit events, and pass through remote MCP `401`/`403` `WWW-Authenticate` OAuth challenges.
@@ -73,8 +73,8 @@ docker compose up -d
 docker compose --profile local up -d modelwarden-local
 
 # Optional pinned pull from Docker Hub or GHCR:
-docker pull modelwarden/modelwarden:0.4.0
-docker pull ghcr.io/modelwarden/modelwarden:0.4.0
+docker pull modelwarden/modelwarden:0.4.1
+docker pull ghcr.io/modelwarden/modelwarden:0.4.1
 ```
 
 4. View your generated dashboard password and client API key:
